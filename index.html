@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooler Unit Control Panel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 1000px;
+      margin: 20px auto;
+      display: flex;
+      gap: 20px;
+    }
+    .panel {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex: 2;
+    }
+    .sidebar {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      flex: 1;
+    }
+    h2 {
+      color: #0056b3;
+      margin-bottom: 15px;
+    }
+    .section {
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+    .slider {
+      width: 100%;
+    }
+    .modes button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .modes button.active {
+      background: #0056b3;
+      color: #fff;
+    }
+    .status {
+      background: #eef7ff;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .indicator {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+    }
+    .ok { color: green; font-weight: bold; }
+    .warn { color: orange; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    .notif {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: #f9f9f9;
+    }
+    .notif.good { border-left: 6px solid green; }
+    .notif.warn { border-left: 6px solid orange; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Main Control Panel -->
+    <div class="panel">
+      <h2>❄️ Cooler Unit Control Panel</h2>
+
+      <!-- Temperature -->
+      <div class="section">
+        <label>Temperature Control: <span id="tempVal">22</span>°C</label>
+        <input type="range" min="16" max="28" value="22" id="tempSlider" class="slider">
+      </div>
+
+      <!-- Fan Speed -->
+      <div class="section">
+        <label>Fan Speed: <span id="fanVal">60</span>%</label>
+        <input type="range" min="0" max="100" value="60" id="fanSlider" class="slider">
+      </div>
+
+      <!-- Cooling Mode -->
+      <div class="section">
+        <label>Cooling Mode:</label>
+        <div class="modes">
+          <button onclick="setMode('Auto')" id="btnAuto" class="active">Auto</button>
+          <button onclick="setMode('Eco')" id="btnEco">Eco</button>
+          <button onclick="setMode('Turbo')" id="btnTurbo">Turbo</button>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="section status" id="statusBox">
+        ✅ Cooler set to 22°C | Mode: Auto | Fan Speed: 60%
+      </div>
+    </div>
+
+    <!-- Sidebar Info -->
+    <div class="sidebar">
+      <h3>⚡ Power</h3>
+      <div class="indicator"><span>Uptime:</span><span id="uptime">4h 22m</span></div>
+      <div class="indicator"><span>Energy usage:</span><span>1.8 kWh</span></div>
+      <div class="indicator"><span>Filter status:</span><span class="ok">Good</span></div>
+
+      <h3>📊 System Status</h3>
+      <div class="indicator"><span>Compressor:</span><span class="ok">Running</span></div>
+      <div class="indicator"><span>Coolant Level:</span><span class="ok">Optimal</span></div>
+      <div class="indicator"><span>System Load:</span><span class="warn">Medium</span></div>
+
+      <h3>🔔 Notifications</h3>
+      <div class="notif warn">⚠️ Maintenance due: Filter replacement in 12 days</div>
+      <div class="notif good">✅ System optimal: All components functioning normally</div>
+    </div>
+  </div>
+
+  <script>
+    const tempSlider = document.getElementById("tempSlider");
+    const fanSlider = document.getElementById("fanSlider");
+    const tempVal = document.getElementById("tempVal");
+    const fanVal = document.getElementById("fanVal");
+    const statusBox = document.getElementById("statusBox");
+
+    let currentMode = "Auto";
+
+    function updateStatus() {
+      statusBox.innerText = `✅ Cooler set to ${tempVal.innerText}°C | Mode: ${currentMode} | Fan Speed: ${fanVal.innerText}%`;
+    }
+
+    tempSlider.oninput = function() {
+      tempVal.innerText = this.value;
+      updateStatus();
+    }
+
+    fanSlider.oninput = function() {
+      fanVal.innerText = this.value;
+      updateStatus();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll(".modes button").forEach(btn => btn.classList.remove("active"));
+      document.getElementById("btn" + mode).classList.add("active");
+      updateStatus();
+    }
+  </script>
+</body>
+</html>
